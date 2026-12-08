@@ -1,0 +1,104 @@
+const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/NYGT7YK7X4';
+
+(() => {
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const money = n => n.toLocaleString('ru-RU') + ' ₽';
+
+  // Значения по умолчанию: условный пример из гайда
+  const rows = [
+    ['Оклад бухгалтера', 60000, '#182036'],
+    ['Страховые взносы', 15000, '#c8261f'],
+    ['Рабочее место, техника, связь', 5000, '#2743a6'],
+    ['1С, отчётность, подпись, ЭДО', 3000, '#0f8b8d'],
+    ['Замена на отпуск и больничные', 5000, '#d9822b'],
+    ['Обучение и справочные системы', 2000, '#7a5ea8'],
+    ['Ваше время на найм и контроль', null, '#c3c9d6']
+  ];
+
+  $('#lines').innerHTML = rows.map(([t, v, c]) => `<li style="--c:${c}"><span>${t}</span><b>${v === null ? '? часов' : money(v)}</b></li>`).join('');
+  $('#tower').innerHTML = rows.map(r => `<div class="slab" style="--c:${r[2]}"><i></i><i></i><i></i></div>`).join('');
+  $('#fields').innerHTML = rows.map(([t, v], i) => v === null ? '' : `<label>${t}<input type="text" inputmode="numeric" data-i="${i}" value="${v.toLocaleString('ru-RU')}"></label>`).join('');
+
+  const lines = [...document.querySelectorAll('#lines li')];
+  const slabs = [...document.querySelectorAll('.slab')];
+  let shown = 0, price = 6000, from = '';
+
+  function paint() {
+    let y = 0;
+    const total = rows.reduce((s, r) => s + (r[1] || 0), 0) || 1;
+    rows.forEach((r, i) => {
+      // высота стопки постоянна по масштабу, доли по суммам
+      const h = r[1] === null ? 8 : Math.max(3, r[1] / total * 80);
+      slabs[i].style.setProperty('--h', h);
+      slabs[i].style.setProperty('--y', y);
+      y += h + 1;
+      slabs[i].classList.toggle('on', i < shown);
+      lines[i].classList.toggle('on', i < shown);
+      if (r[1] !== null) lines[i].querySelector('b').textContent = money(r[1]);
+    });
+    const part = rows.slice(0, shown).reduce((s, r) => s + (r[1] || 0), 0);
+    $('#sceneSum').textContent = money(part);
+    const own = rows.reduce((s, r) => s + (r[1] || 0), 0);
+    $('#own').textContent = money(own);
+    $('#ours').textContent = from + money(price);
+    $('#diff').textContent = own > price
+      ? `Разница ${from ? 'до ' : ''}${money(own - price)} в месяц, и это без вашего времени.`
+      : 'По деньгам вариант с сотрудником не дороже. Проверьте, все ли строки учтены.';
+  }
+
+  const scene = $('.scene');
+  function onScroll() {
+    const r = scene.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+    const n = reduce ? rows.length : r.top > innerHeight * .4 ? 0 : Math.min(rows.length, 1 + Math.floor(p / .82 * (rows.length - 1)));
+    if (n !== shown) { shown = n; paint(); }
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+
+  $('#fields').addEventListener('input', e => {
+    const v = Math.min(9999999, +e.target.value.replace(/\D/g, '') || 0);
+    rows[e.target.dataset.i][1] = v;
+    e.target.value = v ? v.toLocaleString('ru-RU') : '';
+    paint();
+  });
+  document.querySelectorAll('[data-price]').forEach(b => b.addEventListener('click', () => {
+    price = +b.dataset.price; from = b.dataset.from; paint();
+  }));
+  paint(); onScroll();
+
+  const seats = [...document.querySelectorAll('#seats button')];
+  seats.forEach(b => b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+    const away = seats.filter(s => s.getAttribute('aria-pressed') === 'true').length;
+    $('#state').textContent = [
+      'Учёт идёт. Нажмите на любого, чтобы отправить в отпуск.',
+      'Один в отпуске. Учёт и отчётность ведут двое других.',
+      'Двое отсутствуют. Остаётся человек, который знает ваш учёт.',
+      'Все трое сразу: такого в графике отпусков мы не допускаем.'
+    ][away];
+  }));
+
+  const form = $('#lead'), status = $('#status');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form));
+    if (d._gotcha) return;
+    if (!d.name.trim() || !d.phone.trim()) { status.textContent = 'Впишите имя и телефон или ник.'; return; }
+    if (!form.agree.checked) { status.textContent = 'Отметьте согласие на обработку данных.'; return; }
+    const btn = form.querySelector('button');
+    btn.disabled = true; status.textContent = 'Отправляем…';
+    try {
+      const res = await fetch(LEAD_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: d.name.trim(), phone: d.phone.trim(), message: `${d.type}. ${d.message.trim()}` })
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      form.reset(); status.textContent = 'Заявка отправлена. Свяжемся с вами.';
+    } catch (err) {
+      status.textContent = 'Не удалось отправить. Напишите в Telegram @Juliadialog или позвоните +7 906 245-06-93.';
+    } finally { btn.disabled = false; }
+  });
+})();

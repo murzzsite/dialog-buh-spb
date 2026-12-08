@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бухгалтерское сопровождение ИП и ООО в Санкт-Петербурге | Центр «Диалог»</title>
+<meta name="description" content="Аутсорсинг бухгалтерии для малого бизнеса в Санкт-Петербурге и Ленобласти с 2009 года. ИП на УСН 6% 6 000 ₽ в месяц, ООО на УСН от 12 000 ₽. Первый месяц в подарок.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Бухгалтерский центр «Диалог», Санкт-Петербург">
+<meta property="og:description" content="Бухгалтер в офис или сопровождение? Посчитайте на своих цифрах. Первый месяц обслуживания в подарок.">
+<meta property="og:url" content="https://murzzsite.github.io/dialog-buh-spb/">
+<meta property="og:image" content="https://murzzsite.github.io/dialog-buh-spb/img/og.jpg">
+<link rel="canonical" href="https://murzzsite.github.io/dialog-buh-spb/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='20' width='24' height='7' fill='%23182036'/%3E%3Crect x='4' y='12' width='24' height='6' fill='%232743a6'/%3E%3Crect x='4' y='5' width='24' height='5' fill='%23c8261f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="styles.css">
+<script src="motion.js" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">Диалог<small>бухгалтерский центр</small></a>
+  <nav aria-label="Разделы">
+    <a href="#count" data-roll>Расчёт</a>
+    <a href="#work" data-roll>Что делаем</a>
+    <a href="#price" data-roll>Цены</a>
+    <a href="#team" data-roll>Команда</a>
+  </nav>
+  <a class="tel" href="tel:+79062450693">+7 906 245-06-93</a>
+</header>
+
+<main>
+<section class="hero">
+  <h1>Бухгалтерия, которая не уходит в&nbsp;отпуск вместе с&nbsp;бухгалтером</h1>
+  <div class="hero-side">
+    <p>Ведём учёт ИП и небольших ООО в Санкт-Петербурге и Ленинградской области с 2009 года. Первый месяц обслуживания в подарок.</p>
+    <div class="acts">
+      <a class="btn" href="#form" data-magnetic>Получить месяц в подарок</a>
+      <a class="link" href="#count">Сравнить с бухгалтером в офис</a>
+    </div>
+  </div>
+  <figure class="hero-photo">
+    <img src="img/team.webp" width="1800" height="1092" alt="Команда бухгалтерского центра «Диалог»" fetchpriority="high">
+  </figure>
+</section>
+
+<section class="scene" id="count">
+  <div class="stick">
+    <div class="scene-text">
+      <h2>Что стоит за окладом бухгалтера</h2>
+      <ol class="lines" id="lines"></ol>
+      <p class="sum"><span>Итого в месяц</span><b id="sceneSum">0 ₽</b></p>
+      <p class="note">Условный пример, не расчёт вашей компании. Свои цифры впишите ниже.</p>
+    </div>
+    <div class="stage" aria-hidden="true"><div class="tower" id="tower"></div></div>
+  </div>
+</section>
+
+<section class="calc" id="mine">
+  <div class="calc-head">
+    <h2>А теперь ваши цифры</h2>
+    <p>Поменяйте суммы: стопка выше и итог пересчитаются.</p>
+  </div>
+  <div class="calc-body">
+    <div class="fields" id="fields"></div>
+    <div class="result">
+      <div data-pill role="tablist" aria-label="Форма бизнеса">
+        <button type="button" data-pill-item role="tab" aria-selected="true" data-price="6000" data-from="">ИП на УСН 6%</button>
+        <button type="button" data-pill-item role="tab" aria-selected="false" data-price="12000" data-from="от ">ООО на УСН</button>
+      </div>
+      <dl>
+        <dt>Бухгалтер в офисе</dt><dd id="own"></dd>
+        <dt>Сопровождение в «Диалоге»</dt><dd class="ours" id="ours">6 000 ₽</dd>
+      </dl>
+      <p class="diff" id="diff" aria-live="polite"></p>
+      <p class="note">Стоимость сопровождения зависит от формы бизнеса, системы налогообложения, числа сотрудников и операций.</p>
+      <a class="btn" href="#form" data-magnetic>Уточнить цену для себя</a>
+    </div>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Один бухгалтер это одна точка отказа. У нас за клиентом группа из трёх человек</h2>
+  <div class="relay">
+    <div class="seats" id="seats">
+      <button type="button" aria-pressed="false">Первый специалист</button>
+      <button type="button" aria-pressed="false">Второй специалист</button>
+      <button type="button" aria-pressed="false">Третий специалист</button>
+    </div>
+    <p class="state" id="state" aria-live="polite">Учёт идёт. Нажмите на любого, чтобы отправить в отпуск.</p>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <h2>Что берём на себя</h2>
+  <ul data-stagger>
+    <li><h3>Ведение бухгалтерии</h3><p>Документы забираем курьером, проверяем и вносим в 1С. Доступ к базе у вас круглосуточно.</p></li>
+    <li><h3>Расчёт налогов</h3><p>Налоги и взносы считаем заранее, чтобы платёж не становился сюрпризом.</p></li>
+    <li><h3>Заработная плата</h3><p>Начисления сотрудникам, налоги и взносы с выплат.</p></li>
+    <li><h3>Декларации и отчётность</h3><p>Заполняем и сдаём в срок, в том числе когда кто-то из группы на больничном.</p></li>
+    <li><h3>Выбор системы налогообложения</h3><p>Сравниваем варианты на ваших доходах и расходах до подачи уведомления.</p></li>
+    <li><h3>Разблокировка расчётного счёта</h3><p>Разбираем причину ограничения, готовим ответы и документы для банка.</p></li>
+  </ul>
+</section>
+
+<section class="price" id="price">
+  <h2>Цены на сопровождение</h2>
+  <div class="tariff"><h3>ИП на УСН 6%</h3><p class="rate">6 000 ₽ <span>в месяц</span></p></div>
+  <div class="tariff"><h3>ООО на УСН</h3><p class="rate">от 12 000 ₽ <span>в месяц</span></p></div>
+  <p class="gift">Первый месяц обслуживания в подарок. Другая форма или система налогообложения: напишите, назовём стоимость.</p>
+</section>
+
+<section class="team" id="team">
+  <div class="team-head">
+    <img class="sign" src="img/sign.webp" width="988" height="642" alt="Вывеска «Диалог» в руках сотрудниц" loading="lazy">
+    <div>
+      <h2>Люди, которые ведут ваш учёт</h2>
+      <p>«Диалог» это бухгалтерский центр, ИП Бойкова Е.Г. Работаем с собственниками малого бизнеса: чтобы первичные документы были вовремя, налоги посчитаны разумно, а в учёте был порядок.</p>
+    </div>
+  </div>
+  <div class="strip">
+    <img src="img/p1.webp" width="700" height="1050" alt="Сотрудница центра «Диалог»" loading="lazy">
+    <img src="img/p2.webp" width="700" height="1050" alt="Сотрудница центра «Диалог»" loading="lazy">
+    <img src="img/p3.webp" width="700" height="697" alt="Сотрудница центра «Диалог»" loading="lazy">
+    <img src="img/p4.webp" width="700" height="1050" alt="Сотрудница центра «Диалог»" loading="lazy">
+  </div>
+  <img class="office" src="img/office.webp" width="1400" height="840" alt="Коллектив центра «Диалог»" loading="lazy">
+</section>
+
+<section class="more">
+  <h2>Пока решаете</h2>
+  <p><a href="https://guide-generator.leestygpt.workers.dev/g/elenadialog-buhgalteriya-spb" target="_blank" rel="noopener">Гайд «Аутсорсинг или личный бухгалтер? Вся правда в 7 строках»</a></p>
+  <p><a href="https://t.me/trip_wire_super_bot?start=4238f97ea905" target="_blank" rel="noopener">Чат-бот «Диалога» в Telegram</a></p>
+</section>
+
+<section class="contact" id="form">
+  <div>
+    <h2>Оставьте заявку, первый месяц в подарок</h2>
+    <p>Или напишите напрямую:</p>
+    <p class="big"><a href="https://t.me/Juliadialog" target="_blank" rel="noopener">@Juliadialog в Telegram</a></p>
+    <p class="big"><a href="tel:+79062450693">+7 906 245-06-93</a></p>
+  </div>
+  <form id="lead" novalidate>
+    <label>Имя<input name="name" autocomplete="name" required></label>
+    <label>Телефон или ник в Telegram<input name="phone" autocomplete="tel" required></label>
+    <label>Форма бизнеса<select name="type"><option>ИП</option><option>ООО</option><option>Пока выбираю</option></select></label>
+    <label>Что нужно<textarea name="message" rows="3"></textarea></label>
+    <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="agree"><input type="checkbox" name="agree" required><span>Согласен(на) на обработку данных по <a href="privacy.html">политике конфиденциальности</a></span></label>
+    <button class="btn" type="submit">Отправить заявку</button>
+    <p class="status" id="status" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p>Бухгалтерский центр «Диалог», ИП Бойкова Е.Г. Санкт-Петербург и Ленинградская область.</p>
+  <a href="privacy.html">Политика конфиденциальности</a>
+</footer>
+<script>(function(){try{var u="https://lead-relay.leestygpt.workers.dev/hit",d=JSON.stringify({s:"dialog-buh-spb",p:location.pathname||"/",r:document.referrer});if(navigator.sendBeacon)navigator.sendBeacon(u,d);else fetch(u,{method:"POST",body:d,keepalive:true,mode:"no-cors"})}catch(e){}})();</script>
+</body>
+</html>
