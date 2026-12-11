@@ -28,7 +28,7 @@ h1{font-size:clamp(34px,5.4vw,78px)}
 .hero-side p{margin-bottom:24px}
 .acts{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
 .hero-photo{grid-column:1/-1;overflow:hidden;border-radius:6px}
-.hero-photo img{width:100%;aspect-ratio:2.1;object-fit:cover;object-position:50% 55%}
+.hero-photo img{width:100%;height:auto}
 
 /* сцена: стопка расходов */
 .scene{height:420vh;padding-top:0;padding-bottom:0;background:var(--paper)}
@@ -89,9 +89,14 @@ dd.ours{color:var(--blue)}
 
 .team-head{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center}
 .team-head h2{margin-bottom:20px}
+.insured{margin-top:14px}
 .team img{border-radius:6px}
 .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:48px 0 8px}
-.strip img{aspect-ratio:3/4;object-fit:cover;width:100%;height:100%}
+.strip img{aspect-ratio:3/4;object-fit:cover;width:100%;height:auto}
+.strip figure{margin:0}
+.strip figcaption{margin-top:10px;line-height:1.35;color:var(--muted)}
+.strip figcaption b{display:block;color:var(--ink,#182036);font-size:19px}
+.strip{align-items:start}
 .office{width:100%}
 
 .more{padding-top:0;padding-bottom:64px}
@@ -112,7 +117,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 @media (max-width:900px){
   .top nav{display:none}
   .hero,.calc-body,.team-head,.contact{grid-template-columns:minmax(0,1fr)}
-  .hero-photo img{aspect-ratio:1.5}
   .result{position:static}
   .work ul{columns:1}
   .strip{grid-template-columns:1fr 1fr}
