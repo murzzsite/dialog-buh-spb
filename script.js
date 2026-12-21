@@ -90,10 +90,12 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/NYGT7YK7X4'
     const btn = form.querySelector('button');
     btn.disabled = true; status.textContent = 'Отправляем…';
     try {
+      const source = { law: 'рекомендация юриста', bank: 'рекомендация банковского партнёра', hr: 'рекомендация кадрового специалиста' }[new URLSearchParams(location.search).get('from')];
+      const message = `${d.type}. ${d.message.trim()}${source ? `\nИсточник: ${source}` : ''}`;
       const res = await fetch(LEAD_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: d.name.trim(), phone: d.phone.trim(), message: `${d.type}. ${d.message.trim()}` })
+        body: JSON.stringify({ name: d.name.trim(), phone: d.phone.trim(), message })
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       form.reset(); status.textContent = 'Заявка отправлена. Свяжемся с вами.';
