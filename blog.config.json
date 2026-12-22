@@ -1,0 +1,40 @@
+{
+  "siteName": "Бухгалтерский центр Диалог",
+  "siteUrl": "https://murzzsite.github.io/dialog-buh-spb",
+  "lang": "ru",
+  "repo": "murzzsite/dialog-buh-spb",
+  "ref": "NYGT7YK7X4",
+  "workerUrl": "https://lead-relay.leestygpt.workers.dev",
+  "blogTitle": "Блог центра Диалог",
+  "blogDescription": "Практические материалы об организации бухгалтерского сопровождения малого бизнеса.",
+  "homeTitle": "Полезные статьи",
+  "author": {
+    "name": "Елена Бойкова",
+    "jobTitle": "Руководитель бухгалтерского центра Диалог",
+    "type": "Person"
+  },
+  "ctaTitle": "Обсудить сопровождение",
+  "ctaText": "ИП и ООО в Санкт-Петербурге и Ленобласти. Первый месяц в подарок.",
+  "ctaButton": "Оставить заявку",
+  "ctaUrl": "/#lead",
+  "telegramNotify": false,
+  "cadenceDays": 7,
+  "homeLatest": 3,
+  "staticPages": [
+    "/",
+    "/buhgalteriya-ip.html",
+    "/buhgalteriya-ooo.html"
+  ],
+  "indexNowKey": "0abd77a11799d5bd0ffb3cf77eb5911c",
+  "previewSecret": "9f0817c77a481b3e",
+  "theme": {
+    "accent": "var(--red)",
+    "surface": "var(--paper)",
+    "ink": "var(--ink)",
+    "accent-soft": "#f3dedc",
+    "bg": "var(--bg)",
+    "text": "var(--ink)",
+    "soft": "var(--muted)",
+    "line": "var(--line)"
+  }
+}

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /dialog-buh-spb/blog/preview/
+
+Sitemap: https://murzzsite.github.io/dialog-buh-spb/sitemap.xml
