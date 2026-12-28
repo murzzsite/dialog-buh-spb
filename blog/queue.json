@@ -1,22 +1,19 @@
 {
   "site": "https://murzzsite.github.io/dialog-buh-spb",
   "updated": "2026-12-28",
-  "awaiting": [
-    {
-      "slug": "perehod-na-buhgalterskoe-soprovozhdenie",
-      "path": "articles/perehod-na-buhgalterskoe-soprovozhdenie.md",
-      "title": "Как подготовить переход на бухгалтерское сопровождение: список для владельца бизнеса",
-      "description": "Какие сведения, документы и доступы обсудить при переходе на бухгалтерское сопровождение ИП или ООО.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://murzzsite.github.io/dialog-buh-spb/blog/preview/a0bc71e496f9/perehod-na-buhgalterskoe-soprovozhdenie/"
-    }
-  ],
+  "awaiting": [],
   "scheduled": [],
   "published": [
     {
       "slug": "kak-organizovat-peredachu-dokumentov-buhgalteru",
       "title": "Как организовать регулярную передачу документов бухгалтеру",
       "url": "https://murzzsite.github.io/dialog-buh-spb/blog/kak-organizovat-peredachu-dokumentov-buhgalteru/",
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "perehod-na-buhgalterskoe-soprovozhdenie",
+      "title": "Как подготовить переход на бухгалтерское сопровождение: список для владельца бизнеса",
+      "url": "https://murzzsite.github.io/dialog-buh-spb/blog/perehod-na-buhgalterskoe-soprovozhdenie/",
       "date": "2026-12-28"
     }
   ]
