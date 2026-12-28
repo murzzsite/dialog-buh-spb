@@ -295,6 +295,20 @@ for (const a of drafts) {
   draftReport.push({ slug: a.slug, path: a.rel, title: a.fm.h1 || a.fm.title, description: a.fm.description || '', reading_time: a.fm.reading_time, notified: !!a.fm.notified, preview_url: `${SITE}/blog/preview/${tok}/${a.slug}/` });
 }
 
+// Preserve preview URLs already sent with project materials.
+const sharedPreviewSlugs = new Set(["perehod-na-buhgalterskoe-soprovozhdenie"]);
+for (const a of arts.filter(entry => sharedPreviewSlugs.has(entry.slug))) {
+  if (a.status !== 'published' && a.status !== 'approved') continue;
+  const dir = path.join(outBlog, 'preview', previewToken(a.slug), a.slug);
+  fs.mkdirSync(dir, { recursive: true });
+  const href = esc(`${SITE}/blog/${a.slug}/`);
+  const page = a.status === 'published'
+    ? `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${href}"><meta http-equiv="refresh" content="0;url=${href}"><title>Статья опубликована</title></head><body><main><h1>Статья опубликована</h1><p><a href="${href}">Открыть статью</a></p></main></body></html>
+`
+    : renderArticle(a, { preview: true }).replace('Черновик статьи. Эта страница не индексируется и не видна в блоге.', 'Предпросмотр. Статья запланирована к публикации.');
+  fs.writeFileSync(path.join(dir, 'index.html'), page);
+}
+
 // список блога
 const listBody = `
 <section class="b-list">
