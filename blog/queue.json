@@ -1,15 +1,7 @@
 {
   "site": "https://murzzsite.github.io/dialog-buh-spb",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "awaiting": [
-    {
-      "slug": "kak-organizovat-peredachu-dokumentov-buhgalteru",
-      "path": "articles/kak-organizovat-peredachu-dokumentov-buhgalteru.md",
-      "title": "Как организовать регулярную передачу документов бухгалтеру",
-      "description": "В работе с бухгалтерией удобно заранее договориться, кто отвечает за получение документов и к какому сроку они передаются. Это уменьшает число уточнений и позволяет вовремя замечать недостающие материалы.",
-      "reading_time": "2 мин чтения",
-      "preview_url": "https://murzzsite.github.io/dialog-buh-spb/blog/preview/1c335828fb49/kak-organizovat-peredachu-dokumentov-buhgalteru/"
-    },
     {
       "slug": "perehod-na-buhgalterskoe-soprovozhdenie",
       "path": "articles/perehod-na-buhgalterskoe-soprovozhdenie.md",
@@ -20,5 +12,12 @@
     }
   ],
   "scheduled": [],
-  "published": []
+  "published": [
+    {
+      "slug": "kak-organizovat-peredachu-dokumentov-buhgalteru",
+      "title": "Как организовать регулярную передачу документов бухгалтеру",
+      "url": "https://murzzsite.github.io/dialog-buh-spb/blog/kak-organizovat-peredachu-dokumentov-buhgalteru/",
+      "date": "2026-12-28"
+    }
+  ]
 }

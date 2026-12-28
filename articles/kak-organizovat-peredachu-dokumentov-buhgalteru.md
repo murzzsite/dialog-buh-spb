@@ -5,7 +5,8 @@ slug: kak-organizovat-peredachu-dokumentov-buhgalteru
 h1: "Как организовать регулярную передачу документов бухгалтеру"
 category: "Бухгалтерское сопровождение"
 author: "Елена Бойкова"
-status: draft
+status: published
+date: 2026-12-28
 notified: false
 ---
 
