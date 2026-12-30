@@ -1,7 +1,16 @@
 {
   "site": "https://murzzsite.github.io/dialog-buh-spb",
   "updated": "2026-12-30",
-  "awaiting": [],
+  "awaiting": [
+    {
+      "slug": "voprosy-buhgalteru-do-nachala-raboty",
+      "path": "articles/voprosy-buhgalteru-do-nachala-raboty.md",
+      "title": "Что спросить у бухгалтера до начала работы и как сравнить ответы",
+      "description": "Вопросы для ИП и ООО при выборе бухгалтерского сопровождения. Сравните состав работ, доплаты и порядок связи на примере одного месяца вашей компании.",
+      "reading_time": "5 мин чтения",
+      "preview_url": "https://murzzsite.github.io/dialog-buh-spb/blog/preview/b1ad94d8abd7/voprosy-buhgalteru-do-nachala-raboty/"
+    }
+  ],
   "scheduled": [],
   "published": [
     {
