@@ -1,5 +1,27 @@
 const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/NYGT7YK7X4';
 
+// Add the label of the published link, never raw visitor parameters.
+function withChecklistSource(lead) {
+  if (typeof URLSearchParams !== 'function') return lead;
+  const params = new URLSearchParams(location.search);
+  const one = key => params.getAll(key).length === 1 ? params.get(key) : '';
+  if (one('utm_campaign') !== 'start27') return lead;
+  const labels = new Map([
+    ["max_1/channel", "MAX · Счёт и отчёт"],
+    ["max_2/channel", "MAX · Клуб директоров: бизнес, маркетинг и менеджмент"],
+    ["max_3/channel", "MAX · Малое дело"],
+    ["max_4/channel", "MAX · «Фонтанка.ру»"],
+    ["qr/offline", "QR-код"],
+    ["vk/post", "ВКонтакте"],
+    ["partner/referral", "Партнёр"],
+    ["maps/profile", "Карты"],
+    ["message/reply", "Личное сообщение"],
+    ["checklist/referral", "Памятка без метки площадки"]
+  ]);
+  const channel = labels.get(one('utm_source') + '/' + one('utm_medium'));
+  return channel ? { ...lead, 'Метка источника': channel } : lead;
+}
+
 (() => {
   const $ = s => document.querySelector(s);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -95,7 +117,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/NYGT7YK7X4'
       const res = await fetch(LEAD_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: d.name.trim(), phone: d.phone.trim(), message })
+        body: JSON.stringify(withChecklistSource({ name: d.name.trim(), phone: d.phone.trim(), message }))
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       form.reset(); status.textContent = 'Заявка отправлена. Свяжемся с вами.';
