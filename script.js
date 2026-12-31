@@ -103,11 +103,72 @@ function withChecklistSource(lead) {
   }));
 
   const form = $('#lead'), status = $('#status');
+  // No form values in links or storage. The visitor edits and copies the message locally.
+  const direct = form.querySelector('#direct31');
+  const intro = direct.querySelector('span');
+  const introText = intro.textContent;
+  const firstContact = direct.querySelector('a');
+  const startUrl = firstContact.getAttribute('href');
+  const deliveryNote = document.getElementById('status');
+  function clearDraft() {
+    const draft = direct.querySelector('.contact-draft');
+    if (!draft) return;
+    draft.remove();
+    firstContact.setAttribute('href', startUrl);
+    intro.textContent = introText;
+    deliveryNote.textContent = '';
+  }
+  form.addEventListener('input', e => {
+    if (!direct.contains(e.target)) clearDraft();
+  });
+  form.addEventListener('reset', clearDraft);
+  function showDraft() {
+    const fields = Object.fromEntries(new FormData(form));
+    const box = document.createElement('div');
+    box.className = 'contact-draft';
+    const editor = document.createElement('textarea');
+    editor.setAttribute('aria-label', 'Текст для отправки в Telegram');
+    editor.autocomplete = 'off';
+    editor.rows = 5;
+    editor.value = [
+      'Здравствуйте! Меня зовут ' + fields.name.trim() + '.',
+      'Хочу обсудить бухгалтерское обслуживание.',
+      fields.type === 'Пока выбираю' ? 'Пока выбираю форму бизнеса.' : 'Форма бизнеса: ' + fields.type,
+      fields.message.trim(),
+      'Для связи со мной: ' + fields.phone.trim()
+    ].filter(Boolean).join('\n');
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.textContent = 'Скопировать текст';
+    const result = document.createElement('div');
+    result.setAttribute('role','status');
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(editor.value);
+        result.textContent = 'Скопировано. Откройте Telegram, вставьте текст и отправьте его.';
+      } catch {
+        editor.focus();
+        editor.select();
+        result.textContent = 'Текст выделен. Выберите «Копировать» и вставьте его в Telegram.';
+      }
+    });
+    editor.addEventListener('input', () => { result.textContent = ''; });
+    box.append(editor, copy, result);
+    firstContact.setAttribute('href', startUrl.split('?')[0]);
+    intro.textContent = 'Скопируйте вопрос для бухгалтера и отправьте его в Telegram.';
+    intro.after(box);
+    deliveryNote.textContent = 'Не удалось подтвердить отправку. Можно написать в Telegram или позвонить в офис.';
+    if (form.contains(document.activeElement) || document.activeElement === document.body) {
+      direct.scrollIntoView({block:'nearest'});
+    }
+  }
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     {
       const fields = e.currentTarget.elements;
       if (fields._gotcha.value || e.currentTarget.querySelector('button[type="submit"]').disabled) return;
+      clearDraft();
       const feedback = document.getElementById('status');
       const contactField = fields.phone;
       const value = contactField.value.trim();
@@ -130,20 +191,27 @@ function withChecklistSource(lead) {
     if (d._gotcha) return;
     if (!d.name.trim() || !d.phone.trim()) { status.textContent = 'Впишите имя и телефон или ник.'; return; }
     if (!form.agree.checked) { status.textContent = 'Отметьте согласие на обработку данных.'; return; }
-    const btn = form.querySelector('button');
+    const btn = form.querySelector('button[type="submit"]');
     btn.disabled = true; status.textContent = 'Отправляем…';
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 8000);
     try {
       const source = { law: 'рекомендация юриста', bank: 'рекомендация банковского партнёра', hr: 'рекомендация кадрового специалиста' }[new URLSearchParams(location.search).get('from')];
       const message = `${d.type}. ${d.message.trim()}${source ? `\nИсточник: ${source}` : ''}`;
       const res = await fetch(LEAD_ENDPOINT, {
+        signal: ctrl.signal,
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(withChecklistSource({ name: d.name.trim(), phone: d.phone.trim(), message }))
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
+      const receipt = await res.json();
+      if (receipt.ok !== true) throw new Error('Unconfirmed delivery');
       form.reset(); status.textContent = 'Заявка отправлена. Свяжемся с вами.';
-    } catch (err) {
-      status.textContent = 'Не удалось отправить. Напишите в Telegram @Juliadialog или позвоните +7 906 245-06-93.';
-    } finally { btn.disabled = false; }
+    } catch {
+      showDraft();
+    } finally {
+      clearTimeout(timer);
+      btn.disabled = false;
+    }
   });
 })();
