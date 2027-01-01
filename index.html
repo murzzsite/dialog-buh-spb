@@ -27,7 +27,22 @@
 #direct31 .contact-draft button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;box-sizing:border-box;margin:8px 0 0;padding:8px 14px;font:inherit;font-size:16px;font-weight:600;line-height:1.25;color:#fff;background:#244441;border:0;border-radius:6px;cursor:pointer;white-space:normal}
 #direct31 .contact-draft [role=status]:not(:empty){margin:6px 0 4px;color:#264954}
 #direct31 .contact-draft :focus-visible{outline:2px solid #005088;outline-offset:2px}
-</style></head>
+</style><style>
+form .story-inquiry {
+  grid-column:1/-1; box-sizing:border-box; width:100%; min-width:0; flex:1 0 100%;
+  display:grid; justify-items:start; gap:.3rem; padding:.25rem 0 .45rem;
+  font:inherit; font-size:1rem; line-height:1.45; color:inherit; text-align:left;
+  overflow-wrap:anywhere; border-bottom:1px solid currentColor
+}
+form .story-inquiry button {
+  appearance:none; padding:0; margin:0; min-height:44px; max-width:100%;
+  width:auto; background:transparent; color:inherit; font:inherit; font-weight:600;
+  text-decoration:underline; text-underline-offset:.2em; border:none; cursor:pointer;
+  white-space:normal; text-align:left; text-transform:none; letter-spacing:normal
+}
+form .story-inquiry button:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+</style>
+</head>
 <body>
 <header class="top">
   <a class="brand" href="#">Диалог<small>бухгалтерский центр</small></a>
@@ -199,5 +214,66 @@
 </footer>
 
 <!-- Yandex.Metrika counter --><script src="analytics-consent.js" defer data-hit></script><!-- /Yandex.Metrika counter -->
+<script data-topic-hint>
+(() => {
+  const keys = new URLSearchParams(location.search).getAll("topic");
+  const suggestions = {
+  "handover": {
+    "question": "Планирую сменить бухгалтерское обслуживание. Что запросить у прежнего бухгалтера и как выбрать дату перехода?"
+  },
+  "workflow": {
+    "question": "Как организовать передачу документов бухгалтеру и получать список того, чего ещё не хватает за месяц?"
+  }
+};
+  if (keys.length !== 1 || location.hash !== "#lead" ||
+      !Object.prototype.hasOwnProperty.call(suggestions, keys[0])) return;
+
+  const item = suggestions[keys[0]];
+  const form = document.getElementById("lead");
+  if (!form) return;
+  const field = form.elements.namedItem("message");
+  const pick = item.select && form.elements.namedItem(item.select);
+  if (!field && !pick) return;
+  const panel = document.createElement("div");
+  panel.className = "story-inquiry";
+  const title = document.createElement("strong");
+  title.textContent = field ? "Можно начать с вопроса" : "Формат посещения";
+  const sample = document.createElement("span");
+  sample.textContent = field ? item.question : item.value;
+  const use = document.createElement("button");
+  use.type = "button";
+  use.textContent = field ? "Добавить в заявку" : "Выбрать этот вариант";
+  panel.append(title, sample, use);
+  form.prepend(panel);
+  const close = () => panel.remove();
+  if (field) {
+    if (field.value.trim()) return close();
+    field.addEventListener("input", close, {once:true});
+  }
+  let changed = false;
+  if (pick) pick.addEventListener("change", () => {
+    changed = true;
+    if (!field) close();
+  });
+  form.addEventListener("reset", close, {once:true});
+  window.addEventListener("hashchange", close, {once:true});
+  use.addEventListener("click", () => {
+    if (field && field.value.trim()) return close();
+    if (pick && !changed && (!field || pick.selectedIndex === 0) &&
+        Array.from(pick.options).some(option => option.value === item.value)) {
+      pick.value = item.value;
+      pick.dispatchEvent(new Event("change", {bubbles:true}));
+    }
+    if (field) {
+      const details = field.closest("details");
+      if (details) details.open = true;
+      field.value = item.question;
+      field.dispatchEvent(new Event("input", {bubbles:true}));
+    }
+    close();
+    (field || pick).focus();
+  }, {once:true});
+})();
+</script>
 </body>
 </html>
