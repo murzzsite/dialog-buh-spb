@@ -156,7 +156,16 @@ function page({ title, description, canonical, robots, ogImage, ogType = 'websit
 ${ogImage ? `<meta property="og:image" content="${ogImage}">` : `<meta property="og:image" content="${SITE}/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Команда бухгалтерского центра «Диалог»">`}
+<meta property="og:image:alt" content="Команда бухгалтерского центра «Диалог»">`}${ogImage === SITE + "/img/team.webp" ? `
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="1092">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:alt" content="Команда бухгалтерского центра «Диалог»">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${esc(ogImage)}">
+<meta name="twitter:image:alt" content="Команда бухгалтерского центра «Диалог»">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(description)}">` : ""}
 <link rel="alternate" type="application/rss+xml" title="${esc(CFG.siteName)} — блог" href="${SITE}/feed.xml">
 ${themeColor}
 ${headLinks}
